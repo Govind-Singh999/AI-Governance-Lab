@@ -1,5 +1,7 @@
 # AI Governance Lab | Privacy Redaction, Prompt Injection Risk & Policy Evaluation
 
+[Explore the public project directory](https://github.com/Govind-Singh999/AgentForge-AI/blob/main/PORTFOLIO.md)
+
 **GOVIND AI LABS — Govind Singh Kushwah**
 
 Independent local-first Python evaluation harness for AI answer quality, privacy signals, prompt-injection risk and human-reviewed release decisions. No LLM, third-party Python packages, paid API or network access.
@@ -51,3 +53,7 @@ Use synthetic data only. Rules miss addresses, indirect instructions and other o
 Original implementation with AI assistance, MIT. Uses Python standard library under the [Python distribution license](https://github.com/python/cpython/blob/main/LICENSE). No upstream code or model weights copied or bundled. Proprietary OMEGA source and data excluded.
 
 Search focus: AI governance, responsible AI, privacy redaction, prompt injection detection, AI safety evaluation, policy checks, risk triage, synthetic adversarial tests, Python, human-in-the-loop, open source.
+
+## Related work
+
+Responsible AI testing, heuristic privacy redaction, policy checks and adversarial risk triage. The small synthetic benchmark includes known detection misses; this is not a certified security platform. Explore related prototypes in the [GOVIND AI LABS portfolio](https://github.com/Govind-Singh999/AgentForge-AI/blob/main/PORTFOLIO.md).
