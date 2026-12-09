@@ -1,0 +1,1 @@
+{"policy":{"publish":"approval"},"events":[{"call_id":"call-1","tool":"publish","event":"request"},{"call_id":"call-1","tool":"publish","event":"execute"}]}
