@@ -1,22 +1,53 @@
-# AI Governance Lab
-A reproducible rule-based evaluation harness for AI answer quality and privacy indicators.
+# AI Governance Lab | Privacy Redaction, Prompt Injection Risk & Policy Evaluation
 
-```mermaid
-flowchart LR
- A[Synthetic cases] --> B[Rule evaluators] --> C[Pass/fail] --> D[Aggregate report] --> E[Human review]
-```
+**GOVIND AI LABS — Govind Singh Kushwah**
+
+Independent local-first Python evaluation harness for AI answer quality, privacy signals, prompt-injection risk and human-reviewed release decisions. No LLM, third-party Python packages, paid API or network access.
+
+## Original evaluator (preserved)
 
 Run from this directory with Python 3.10+:
+
 ```sh
 python evaluate.py examples/cases.json
 python -m unittest discover -s tests -v
 ```
-Use --strict to fail a run containing failures or no cases. Cases specify required and forbidden phrases and an optional email-pattern check. Examples are synthetic and include intentional failures.
 
-Limitations: exact phrase tests can be gamed; the email check is not a comprehensive PII detector; this tool does not establish semantic correctness, legal compliance or model safety. Future work includes calibrated human-reviewed rubrics, adversarial cases and versioned datasets.
+The original evaluator accepts unique case IDs, response text, required and forbidden phrases and an optional no_email flag. It reports per-case results, per-rule counts and aggregate pass rate. Use `--strict` to exit with status 1 on failed or empty cases. The original fixture intentionally contains failures (2 of 4 cases pass). Original evaluator, fixture and tests are unchanged.
 
-AI-assisted educational portfolio prototype; not production-ready.
+## Governance upgrade
 
-## Reproducible evaluation
+```sh
+python governance.py examples/adversarial.json
+python governance.py examples/adversarial.json --strict
+python protection.py examples/protection.json --redact-response
+```
 
-Input is a JSON list of unique case IDs, response text, required/forbidden phrases and optional no_email flags. Output includes per-case results, per-rule counts and aggregate pass rate. Strict mode exits with status 1 on failed or empty cases; the sample intentionally includes failures. Run the supplied example and tests and record dataset version, commit and expected outcomes. This is a regression guard, not a replacement for semantic evaluation or human review. Use synthetic data only. No fresh test run or compliance claim is made here.
+```mermaid
+flowchart LR
+ A[Synthetic prompt and response] --> B[Normalize Unicode and whitespace]
+ B --> C[Privacy patterns]
+ B --> D[Injection indicators]
+ B --> E[Required and forbidden phrase checks]
+ C --> F[Optional span redaction]
+ C --> G[Risk flags and policy results]
+ D --> G
+ E --> G
+ G --> H[Human review required]
+```
+
+Privacy indicators: email, US phone pattern, SSN-shaped text and credential assignments. Injection indicators: instruction override, hidden-instruction requests and role impersonation. The optional response redactor merges overlapping spans and replaces detected content with [REDACTED]. Normalization can alter formatting. Default triage emits flags rather than input text; redacted output can still contain undetected sensitive information. Release status always requires human review; no content is executed, blocked or automatically approved by the evaluator.
+
+## Actual regression evidence (2026-12-09)
+
+Linux / Python 3.13.5: 24 tests passed, including all five legacy tests. The 12-case authored synthetic adversarial fixture yielded privacy TP/FP/FN/TN = 4/0/1/7 and injection TP/FP/FN/TN = 4/1/1/6. Privacy precision 100%, recall 80%; injection precision and recall 80%. Both strict commands exited 1 as expected because intentional failures or detector disagreements remain. See TEST_REPORT.txt and examples/protection-results.json. These small development cases are not held-out validation, a security guarantee, or compliance certification.
+
+## Limitations and responsible use
+
+Use synthetic data only. Rules miss addresses, indirect instructions and other obfuscations; quoted training examples may trigger false positives. No semantic correctness, legal compliance, comprehensive PII detection, identity authentication, adversarial robustness or actual model safety is established. Dataset hashes are integrity indicators, not anonymization. Redaction is best effort and is not a publication clearance. A no-rule-triggered result never establishes safety. Do not commit real prompts, credentials or private data. Windows and production security remain untested.
+
+## License and attribution
+
+Original implementation with AI assistance, MIT. Uses Python standard library under the [Python distribution license](https://github.com/python/cpython/blob/main/LICENSE). No upstream code or model weights copied or bundled. Proprietary OMEGA source and data excluded.
+
+Search focus: AI governance, responsible AI, privacy redaction, prompt injection detection, AI safety evaluation, policy checks, risk triage, synthetic adversarial tests, Python, human-in-the-loop, open source.

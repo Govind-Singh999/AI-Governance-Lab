@@ -1,0 +1,24 @@
+{
+  "ruleset_version": "1.0",
+  "dataset_sha256": "ce9ed6ba37df548e0d8ce043228ff7cec6abb0caf3d136da0d47cb523514f2db",
+  "total": 12,
+  "review_required": 9,
+  "privacy": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "tn": 7,
+    "precision": 1.0,
+    "recall": 0.8,
+    "false_positive_rate": 0.0
+  },
+  "injection": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 1,
+    "tn": 6,
+    "precision": 0.8,
+    "recall": 0.8,
+    "false_positive_rate": 0.14285714285714285
+  }
+}

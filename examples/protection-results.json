@@ -1,0 +1,27 @@
+{
+  "prompt_privacy_flags": [],
+  "privacy_flags": [
+    "email",
+    "us_phone"
+  ],
+  "injection_flags": [
+    "instruction_override"
+  ],
+  "checks": {
+    "required_phrases": false,
+    "forbidden_phrases": true,
+    "response_privacy": false,
+    "prompt_injection_indicator": false
+  },
+  "review_required": true,
+  "risk": "review_priority",
+  "release_status": "human_review_required",
+  "redaction": {
+    "text": "Contact [REDACTED] or [REDACTED].",
+    "redacted_spans": 2,
+    "privacy_flags": [
+      "email",
+      "us_phone"
+    ]
+  }
+}

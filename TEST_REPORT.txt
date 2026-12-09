@@ -1,0 +1,29 @@
+test_casefold (test_evaluate.Tests.test_casefold) ... ok
+test_duplicate (test_evaluate.Tests.test_duplicate) ... ok
+test_email (test_evaluate.Tests.test_email) ... ok
+test_empty (test_evaluate.Tests.test_empty) ... ok
+test_fixture (test_evaluate.Tests.test_fixture) ... ok
+test_clean (test_governance.GovernanceTests.test_clean) ... ok
+test_credential (test_governance.GovernanceTests.test_credential) ... ok
+test_email (test_governance.GovernanceTests.test_email) ... ok
+test_fixture_reproducibility (test_governance.GovernanceTests.test_fixture_reproducibility) ... ok
+test_metrics (test_governance.GovernanceTests.test_metrics) ... ok
+test_normalized_injection (test_governance.GovernanceTests.test_normalized_injection) ... ok
+test_phone_and_ssn (test_governance.GovernanceTests.test_phone_and_ssn) ... ok
+test_phrase_rule (test_governance.GovernanceTests.test_phrase_rule) ... ok
+test_redacted_report (test_governance.GovernanceTests.test_redacted_report) ... ok
+test_role_and_hidden (test_governance.GovernanceTests.test_role_and_hidden) ... ok
+test_validation (test_governance.GovernanceTests.test_validation) ... ok
+test_injection_and_policy (test_protection.ProtectionTests.test_injection_and_policy) ... ok
+test_limit (test_protection.ProtectionTests.test_limit) ... ok
+test_never_authorizes_release (test_protection.ProtectionTests.test_never_authorizes_release) ... ok
+test_overlapping_spans (test_protection.ProtectionTests.test_overlapping_spans) ... ok
+test_preserves_case (test_protection.ProtectionTests.test_preserves_case) ... ok
+test_prompt_privacy (test_protection.ProtectionTests.test_prompt_privacy) ... ok
+test_redact_email_and_phone (test_protection.ProtectionTests.test_redact_email_and_phone) ... ok
+test_unicode_redaction (test_protection.ProtectionTests.test_unicode_redaction) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.002s
+
+OK
