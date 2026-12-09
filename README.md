@@ -61,3 +61,15 @@ Responsible AI testing, heuristic privacy redaction, policy checks and adversari
 ## Contribution workflow
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for focused improvements and reproducible synthetic regression tests.
+
+
+## Repository license metadata review
+
+An independent AI-assisted utility for offline triage of repository metadata. It retains archive status, rejects duplicate or malformed entries, and separates permissive, copyleft, content-license and unknown-license review queues. It never grants redistribution clearance; actual license text, dependencies, data and other rights must be separately assessed. No third-party source is bundled, and the included example is fictional. The existing repository license applies to this original utility.
+
+```sh
+python repo_license_review.py examples/license-review.json
+python -m pytest -q tests/test_repo_license_review.py
+```
+
+Fourteen unit tests and the example CLI ran locally; live GitHub lookup and legal clearance are outside the utility's scope.
