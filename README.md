@@ -57,3 +57,7 @@ Search focus: AI governance, responsible AI, privacy redaction, prompt injection
 ## Related work
 
 Responsible AI testing, heuristic privacy redaction, policy checks and adversarial risk triage. The small synthetic benchmark includes known detection misses; this is not a certified security platform. Explore related prototypes in the [GOVIND AI LABS portfolio](https://github.com/Govind-Singh999/AgentForge-AI/blob/main/PORTFOLIO.md).
+
+## Contribution workflow
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for focused improvements and reproducible synthetic regression tests.
