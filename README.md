@@ -73,3 +73,16 @@ python -m pytest -q tests/test_repo_license_review.py
 ```
 
 Fourteen unit tests and the example CLI ran locally; live GitHub lookup and legal clearance are outside the utility's scope.
+
+
+## AI tool-call approval trace auditor
+
+Independent offline audit of ordered fictional tool-call events against an operator-provided allow/approval/deny policy. Detects missing request or approval, denied tools, replay, tool substitution and invalid transitions. Does not execute or enforce tool calls. Approval binds call ID and tool name, not authenticated identity or arguments. A clean trace may have pending calls and cannot establish log integrity or completeness. Synthetic examples only.
+
+```sh
+python approval_trace.py examples/approval-trace.json
+python approval_trace.py examples/approval-violation.json
+python -m unittest discover -s tests -v
+```
+
+Exit 0 for clean trace, 1 for findings, 2 for invalid input. Local Python 3.13.5 tests: 18 passed, clean and violation CLI examples executed. Research references: [LangGraph](https://github.com/langchain-ai/langgraph) (MIT), [CrewAI](https://github.com/crewAIInc/crewAI) (MIT), [n8n](https://github.com/n8n-io/n8n) (license not cleared). Root license texts for the first two previously reviewed; no upstream material copied or bundled. Existing MIT license covers original implementation.
