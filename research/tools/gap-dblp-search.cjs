@@ -8,9 +8,14 @@ async function search(query,request){
  if(res.status===429||res.status===402)return {status:"quota_or_rate_limit_stop",records:[]};
  if(!res.ok)throw Error("DBLP request failed: "+res.status);
  const data=await res.json(),hits=data?.result?.hits;
- if(!hits||typeof hits!=="object")throw Error("Invalid response");
+ if(!hits||typeof hits!=="object"||Array.isArray(hits))throw Error("Invalid response");
  const rows=hits.hit??[];
  if(!Array.isArray(rows)||rows.length>10)throw Error("Invalid hit list");
+ // Check the server-reported page size before deduplication when supplied.
+ if(Object.prototype.hasOwnProperty.call(hits,"@sent")){
+  const sent=hits["@sent"];
+  if(!((typeof sent==="number"&&Number.isSafeInteger(sent)&&sent>=0)||(typeof sent==="string"&&/^\d+$/.test(sent)))||Number(sent)!==rows.length)throw Error("Inconsistent hit count");
+ }
  const records=[],seen=new Set();
  for(const row of rows){const i=row?.info;if(!i||typeof i.key!=="string"||!i.key||typeof i.title!=="string")throw Error("Invalid record");if(seen.has(i.key))continue;seen.add(i.key);records.push({key:i.key,title:i.title,year:typeof i.year==="string"?i.year:null,doi:typeof i.doi==="string"&&/^10\.\d{4,9}\/\S+$/.test(i.doi)?i.doi:null,peer_review_verified:false})}
  return {status:"search_results",records,indexing_or_author_identity_verified:false};
@@ -25,6 +30,9 @@ async function selfTest(){
  for(const s of [429,402]){m=mock({},s);ok((await search("test",m.request)).status==="quota_or_rate_limit_stop");ok(m.calls.length===1)}
  for(const bad of ["", "a", "abc\nxyz","a".repeat(201),null]){m=mock(payload);let fail=false;try{await search(bad,m.request)}catch{fail=true}ok(fail&&m.calls.length===0)}
  for(const d of [{},{result:{hits:{hit:"wrong"}}},{result:{hits:{hit:Array(11).fill(hit)}}},{result:{hits:{hit:[{info:{title:"no key"}}]}}}]){let fail=false;try{await search("test",mock(d).request)}catch{fail=true}ok(fail)}
+ m=mock({result:{hits:{"@sent":"0"}}});ok((await search("test",m.request)).records.length===0);
+ m=mock({result:{hits:{"@sent":"2",hit:[hit,hit]}}});ok((await search("test",m.request)).records.length===1);
+ for(const hits of [[],{"@sent":"10"},{"@sent":"1",hit:[hit,hit]},{"@sent":false,hit:[]},{"@sent":"",hit:[]}]){let fail=false;try{await search("test",mock({result:{hits}}).request)}catch{fail=true}ok(fail)}
  return n;
 }
 module.exports={search,selfTest};
