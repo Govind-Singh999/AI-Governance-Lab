@@ -13,11 +13,14 @@ async function lookup(provider,doi,request){
  if(response.status===429||response.status===402)return {provider,doi:canonical,status:"quota_or_rate_limit_stop"};
  if(!response.ok)throw Error("Index request failed: "+response.status);
  const j=await response.json();
- const actual=provider==="openalex"?j.doi?.replace(/^https:\/\/doi\.org\//i,""):j.externalIds?.DOI;
+ if(!j||typeof j!=="object"||Array.isArray(j))throw Error("Invalid index record");
+ const actual=provider==="openalex"?(typeof j.doi==="string"?j.doi.replace(/^https:\/\/doi\.org\//i,""):null):j.externalIds?.DOI;
  if(typeof actual!=="string"||actual.toLowerCase()!==canonical)throw Error("Returned DOI mismatch");
  const id=provider==="openalex"?j.id:j.paperId;
  if(typeof id!=="string"||!id.trim()||id!==id.trim())throw Error("Missing or malformed index record ID");
- return {provider,doi:canonical,status:"metadata_match",record_id:id,title:typeof j.title==="string"?j.title:null,publication_year:provider==="openalex"?j.publication_year??null:j.year??null,peer_review_verified:false,author_identity_verified:false};
+ const year=(provider==="openalex"?j.publication_year:j.year)??null;
+ if(year!==null&&(!Number.isInteger(year)||year<1||year>9999))throw Error("Invalid publication year");
+ return {provider,doi:canonical,status:"metadata_match",record_id:id,title:typeof j.title==="string"?j.title:null,publication_year:year,peer_review_verified:false,author_identity_verified:false};
 }
 async function selfTest(){
  let n=0;const ok=x=>{if(!x)throw Error("check "+n);n++};
@@ -33,6 +36,12 @@ async function selfTest(){
  for(const d of [doi+"\n",doi+"\r"]){let m=mock(oa),failed=false;try{await lookup(provider,d,m.request)}catch{failed=true}ok(failed&&m.calls.length===0)}
  for(const id of [" "," padded "]){const data=provider==="openalex"?{...oa,id}:{...ss,paperId:id};let failed=false;try{await lookup(provider,doi,mock(data).request)}catch{failed=true}ok(failed)}
  }
+ for(const [provider,data,key] of [["openalex",oa,"publication_year"],["semantic-scholar",ss,"year"]]){
+ for(const year of [{unverified:"2026"},"2026",2026.5,0,-1,10000]){let failed=false;try{await lookup(provider,doi,mock({...data,[key]:year}).request)}catch(e){failed=e.message==="Invalid publication year"}ok(failed)}
+ for(const year of [2026,null,undefined]){const x=await lookup(provider,doi,mock({...data,[key]:year}).request);ok(x.publication_year===(year??null))}
+ for(const bad of [null,[]]){let failed=false;try{await lookup(provider,doi,mock(bad).request)}catch(e){failed=e.message==="Invalid index record"}ok(failed)}
+ }
+ let failed=false;try{await lookup("openalex",doi,mock({...oa,doi:42}).request)}catch(e){failed=e.message==="Returned DOI mismatch"}ok(failed);
  return n;
 }
 module.exports={lookup,selfTest};
