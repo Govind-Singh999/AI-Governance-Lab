@@ -14,7 +14,7 @@ Can small, transparent rule-based checks provide useful audit signals for a huma
 
 ## 2. System and method
 
-The public implementation uses Python's standard library. It normalizes selected text representations, searches for configured privacy patterns (including email, US telephone numbers, SSN-shaped strings, and credential assignments) and instruction-override, hidden-instruction, and impersonation indicators. A separate optional redaction path merges overlapping detected spans. Required and forbidden phrase checks support explicit local policies. The release state remains human_review_required; the tool does not execute or enforce external actions.
+The public implementation uses Python's standard library. It normalizes selected text representations, searches for configured privacy patterns (including email, US telephone numbers, SSN-shaped strings, and credential assignments) and instruction-override, hidden-instruction, and impersonation indicators. A separate optional redaction path merges overlapping detected spans. Required and forbidden phrase checks support explicit local policies. The governance evaluator's review_required Boolean indicates whether any configured heuristic check failed; it can be false for a clean case. The separate protection.triage() wrapper always returns release_status = human_review_required, including when no heuristic flag is raised. Neither module authorizes release, executes external actions or enforces a downstream approval decision. A downstream system must enforce its own human-approval gate.
 
 The reported evaluation uses twelve fictional examples authored during development. A detection positive means the relevant rule family flags the example; counts are relative to the existing fixture labels, not an independent adjudication of sensitive or malicious intent. Precision = TP/(TP+FP); recall = TP/(TP+FN). Accuracy alone is not an adequate release criterion. The fixture is too small and non-random for reliable population-level inference.
 
@@ -38,7 +38,7 @@ python governance.py examples/adversarial.json --strict
 python protection.py examples/protection.json --redact-response
 ```
 
-The historical report covers a specific earlier test suite; the current full suite may contain additional tests, so do not assume the same count. The strict evaluation is expected to report intentional failures on the development fixture; capture exact exit codes and outputs on a fresh run. Record environment, revision, fixture digest, per-case outputs, labels, and reviewer decisions. Do not upload real private data, credentials, or proprietary prompts.
+The historical report covers a specific earlier test suite; the current full suite may contain additional tests, so do not assume the same count. Separately, the manuscript branch at commit a7214726fde5f90f3396244d8a81ced416f95f28 completed a GitHub Actions regression job (run 49106362282, job 151055787988) with 56 tests and 3 subtests passing, as recorded in its job log. This is software regression evidence at that exact revision, not the proposed independent 100-case scientific evaluation or peer review. The strict evaluation is expected to report intentional failures on the development fixture; capture exact exit codes and outputs on a fresh run. Record environment, revision, fixture digest, per-case outputs, labels, and reviewer decisions. Do not upload real private data, credentials, or proprietary prompts.
 
 ## 5. Limitations and planned validation
 
