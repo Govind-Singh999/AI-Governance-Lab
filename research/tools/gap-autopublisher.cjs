@@ -30,26 +30,29 @@ const registry=[
   {
     "name": "HAL",
     "kind": "repository",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_search_and_moderated_sword_deposit",
+    "source": "https://api.archives-ouvertes.fr/docs/sword",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Deposit authorization and moderation required; no automatic acceptance."
   },
   {
     "name": "OSF",
     "kind": "repository",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_oauth_project_and_file_api",
+    "source": "https://developer.osf.io/",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Project API not proof of preprint eligibility; check individual server policy."
   },
   {
     "name": "Mendeley Data",
     "kind": "repository",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_dataset_api_content_restriction",
+    "source": "https://data.mendeley.com/api/docs/",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Do not deposit current AI-generated synthetic fixture: https://data.mendeley.com/faq excludes AI/LLM-generated datasets."
   },
   {
     "name": "Hugging Face",
@@ -70,18 +73,20 @@ const registry=[
   {
     "name": "Software Heritage",
     "kind": "repository",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_source_archive_webhook",
+    "source": "https://docs.softwareheritage.org/user/save_code_now/webhooks/index.html",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Source archival, not scholarly publication; verify rights and public origin."
   },
   {
     "name": "Internet Archive",
     "kind": "repository",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_authenticated_archive_upload",
+    "source": "https://internetarchive.readthedocs.io/en/stable/api.html",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Archival only, authorized rights-cleared material; no peer review."
   },
   {
     "name": "arXiv",
@@ -166,18 +171,20 @@ const registry=[
   {
     "name": "JOSS",
     "kind": "journal_or_review",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_no_fee_editorial_submission",
+    "source": "https://joss.readthedocs.io/en/latest/submitting.html",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Substantive software contribution and review; not ready for submission."
   },
   {
     "name": "JMLR",
     "kind": "journal_or_review",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_no_publication_fee_editorial_route",
+    "source": "https://www.jmlr.org/author-info.html",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Scope and editorial approval required; check overlap and author obligations."
   },
   {
     "name": "JAIR",
@@ -190,10 +197,11 @@ const registry=[
   {
     "name": "TMLR",
     "kind": "journal_or_review",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_openreview_editorial_route",
+    "source": "https://jmlr.org/tmlr/author-guide.html",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Author profile, disclosure and editorial approval required; no auto-acceptance."
   },
   {
     "name": "TACL",
@@ -206,10 +214,11 @@ const registry=[
   {
     "name": "OpenReview",
     "kind": "journal_or_review",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_venue_scoped_api",
+    "source": "https://docs.openreview.net/reference/api-v2",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Venue invitation, identity, policy and editorial acceptance required."
   },
   {
     "name": "Episciences",
@@ -294,10 +303,11 @@ const registry=[
   {
     "name": "OpenAIRE",
     "kind": "identity_or_index",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_research_graph_metadata_api",
+    "source": "https://graph.openaire.eu/docs/apis/graph-api/",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Read-only discovery; indexing not guaranteed."
   },
   {
     "name": "ResearchGate",
@@ -318,10 +328,11 @@ const registry=[
   {
     "name": "DBLP",
     "kind": "identity_or_index",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_bibliographic_search_api",
+    "source": "https://dblp.org/faq/13501473.html",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Read-only publication search, no direct indexing promise."
   }
 ];
 const roles=["chief_scientist","research_discovery","gap_analysis","experiment","statistics","citation_verification","integrity","manuscript","technical_review","venue_discovery","submission","publication","doi_verification","orcid_sync","impact_monitoring"];
