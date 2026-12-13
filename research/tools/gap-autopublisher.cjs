@@ -99,74 +99,83 @@ const registry=[
   {
     "name": "TechRxiv",
     "kind": "preprint",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_preprint_route_partial",
+    "source": "https://conferences.ieeeauthorcenter.ieee.org/get-published/post-your-paper/",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "IEEE acknowledges preprint route; direct platform rules inaccessible; fee and automation permissions unverified."
   },
   {
     "name": "SSRN",
     "kind": "preprint",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_author_submission_screening",
+    "source": "https://www.elsevier.support/ssrn/answer/get-started",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Author account and substantive human contribution required; AI disclosure and submission volume restrictions; https://www.elsevier.support/ssrn/answer/AI"
   },
   {
     "name": "Preprints.org",
     "kind": "preprint",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_author_submission_screening",
+    "source": "https://www.preprints.org/help-center/submission-guidelines",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Author submission and screening; verify current fee, scope and AI requirements before action."
   },
   {
     "name": "Research Square",
     "kind": "preprint",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_author_submission_screening",
+    "source": "https://support.researchsquare.com/support/solutions/articles/6000271843-how-do-i-submit-a-preprint-",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Author-managed submission and quality check; no unattended submission established."
   },
   {
     "name": "engrxiv",
     "kind": "preprint",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_moderated_preprint_partial",
+    "source": "https://blog.engrxiv.org/2026/09/call-for-moderators",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Official moderation evidence; detailed submission page inaccessible; fees and automation permissions unverified."
   },
   {
     "name": "SocArXiv",
     "kind": "preprint",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_disciplinary_premoderation",
+    "source": "https://socopen.org/moderation-policy/",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Social science scope; verify human authorship and current AI policy https://socopen.org/ai-policy/; no automatic acceptance."
   },
   {
     "name": "MetaArXiv",
     "kind": "preprint",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_community_preprint_partial",
+    "source": "https://help.osf.io/article/691-preprint-moderation-policies",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Community-specific scope and moderation; specific submission rules and fees need checking."
   },
   {
     "name": "SciELO Preprints",
     "kind": "preprint",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_orcid_author_submission",
+    "source": "https://preprints.scielo.org/index.php/scielo/about/submissions",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "ORCID registration and editorial screening; no unattended submission established."
   },
   {
     "name": "bioRxiv",
     "kind": "preprint",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_life_sciences_scope",
+    "source": "https://www.biorxiv.org/about-biorxiv",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Current governance manuscript outside life-science scope; do not submit. Human intellectual input required: https://connect.biorxiv.org/news/2026/10/20/approach_to_ai"
   },
   {
     "name": "JOSS",
@@ -189,10 +198,11 @@ const registry=[
   {
     "name": "JAIR",
     "kind": "journal_or_review",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_zero_fee_editorial_route",
+    "source": "https://jair.org/index.php/jair/about/submissions",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "No submission or publication fee; substantive original human contribution, reproducibility checklist and exclusive review required."
   },
   {
     "name": "TMLR",
@@ -206,10 +216,11 @@ const registry=[
   {
     "name": "TACL",
     "kind": "journal_or_review",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_review_policy_partial",
+    "source": "https://www.aclweb.org/adminwiki/index.php/ACL_Policies_for_Submission%2C_Review_and_Citation",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "ACL review policy available; direct current journal submission page inaccessible; reconfirm fees, submission caps, scope and AI rules."
   },
   {
     "name": "OpenReview",
@@ -223,34 +234,38 @@ const registry=[
   {
     "name": "Episciences",
     "kind": "journal_or_review",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_overlay_journal_route",
+    "source": "https://doc.episciences.org/en/submission/",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Requires eligible repository preprint and journal editorial review; no APC per https://doc.episciences.org/en/"
   },
   {
     "name": "Peer Community In",
     "kind": "journal_or_review",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_preprint_review_route",
+    "source": "https://peercommunityin.org/submit-a-preprint-to-pci/",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Relevant community reviews preprint; free transfer to Peer Community Journal after recommendation, not guaranteed acceptance."
   },
   {
     "name": "Journal of Open Research Software",
     "kind": "journal_or_review",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_fee_bearing_directory_route",
+    "source": "https://doaj.org/toc/2049-9647",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "DOAJ reports APC up to GBP 865 and waiver policy; publisher page inaccessible. Block unless zero fee independently confirmed."
   },
   {
     "name": "Journal of Open Source Education",
     "kind": "journal_or_review",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_education_software_route",
+    "source": "https://jose.theoj.org/about",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Educational materials/software scope and major author contribution; verify fee and current submission requirements."
   },
   {
     "name": "ORCID",
@@ -279,10 +294,11 @@ const registry=[
   {
     "name": "Google Scholar",
     "kind": "identity_or_index",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_crawler_inclusion",
+    "source": "https://scholar.google.com/intl/en/scholar/inclusion.html",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Scholarly crawler guidelines only; no automatic indexing guarantee or profile writes."
   },
   {
     "name": "Semantic Scholar",
@@ -312,18 +328,20 @@ const registry=[
   {
     "name": "ResearchGate",
     "kind": "identity_or_index",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_author_managed_research_sharing",
+    "source": "https://help.researchgate.net/research-and-publications/how-to-add-research",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Copyright and account eligibility required; no authorized unattended API established."
   },
   {
     "name": "CORE",
     "kind": "identity_or_index",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_metadata_api_partial",
+    "source": "https://www.nature.com/articles/s41597-023-02208-w",
     "fee_status": "requires_item_specific_check",
-    "production_enabled": false
+    "production_enabled": false,
+    "restriction": "Service authors describe API; current official service docs inaccessible. Confirm free tier, credentials, and use terms before implementation."
   },
   {
     "name": "DBLP",
