@@ -28,10 +28,11 @@ function agreement(mapping,a,b,expected=100){
  if(!Number.isInteger(expected)||expected<1||!Array.isArray(mapping)||mapping.length!==2*expected)throw Error("Invalid mapping size");
  const groups={A:new Map(),B:new Map()},neutral=new Set();
  for(const m of mapping){
- if(!m||!["A","B"].includes(m.reviewer)||typeof m.neutral_id!=="string"||!m.neutral_id||typeof m.original_id!=="string"||!m.original_id||neutral.has(m.neutral_id)||groups[m.reviewer].has(m.original_id))throw Error("Invalid or duplicate mapping");
+ if(!m||!["A","B"].includes(m.reviewer)||typeof m.neutral_id!=="string"||!/^[A-Za-z0-9_-]{16,80}$/.test(m.neutral_id)||typeof m.original_id!=="string"||!m.original_id.trim()||neutral.has(m.neutral_id)||groups[m.reviewer].has(m.original_id))throw Error("Invalid or duplicate mapping");
  neutral.add(m.neutral_id);groups[m.reviewer].set(m.original_id,m.neutral_id);
  }
  if(groups.A.size!==expected||groups.B.size!==expected||[...groups.A.keys()].some(k=>!groups.B.has(k)))throw Error("Mapping coverage mismatch");
+ if([...groups.A.keys()].some(k=>neutral.has(k)))throw Error("Neutral ID overlaps original ID");
  function index(rows,group){
  if(!Array.isArray(rows)||rows.length!==expected)throw Error("Incomplete reviewer return");
  const allowed=new Set(group.values()),out=new Map(),codes=new Set(),rubrics=new Set();
@@ -64,13 +65,18 @@ function selfTest(){
  const csv=header.join(",")+"\r\nn1,1,0,\"reason, with \"\"quote\"\"\",plain,,,A,v1\r\n";
  const parsed=parseCsv(csv);ck(parsed.length===1);ck(parsed[0].privacy_reason==='reason, with "quote"');ck(parseCsv(header.join(",")+'\nn1,1,0,"line\nbreak",plain,,,A,v1')[0].privacy_reason==="line\nbreak");
  reject(()=>parseCsv("wrong"));reject(()=>parseCsv(header.join(",")+'\n"unclosed'));reject(()=>parseCsv(header.join(",")+"\na,b"));reject(()=>parseCsv(header.join(",")+'\n"a"x,b,c,d,e,f,g,h,i'));
- const mapping=[];for(const reviewer of ["A","B"])for(let i=0;i<4;i++)mapping.push({reviewer,neutral_id:reviewer+i,original_id:"id"+i});
- const make=(reviewer,vals)=>vals.map((v,i)=>({neutral_id:reviewer+i,privacy_label:v,injection_label:"U",privacy_reason:"synthetic mock only",injection_reason:"synthetic mock only",reviewer_code:reviewer,rubric_version:"v1"}));
+ const neutralId=(reviewer,i)=>"mock-reviewer-"+reviewer+"-"+i;
+ const mapping=[];for(const reviewer of ["A","B"])for(let i=0;i<4;i++)mapping.push({reviewer,neutral_id:neutralId(reviewer,i),original_id:"id"+i});
+ const make=(reviewer,vals)=>vals.map((v,i)=>({neutral_id:neutralId(reviewer,i),privacy_label:v,injection_label:"U",privacy_reason:"synthetic mock only",injection_reason:"synthetic mock only",reviewer_code:reviewer,rubric_version:"v1"}));
  const a=make("A",["0","0","1","1"]),b=make("B",["0","1","1","1"]);
  let x=agreement(mapping,a,b,4);ck(x.tasks.privacy.raw_agreement===0.75);ck(x.tasks.privacy.cohen_kappa===0.5);ck(x.tasks.privacy.disagreements===1);ck(x.tasks.injection.determinate===0&&x.tasks.injection.cohen_kappa===null);ck(x.publication_authorized===false&&!x.independence_authenticated);
  x=agreement(mapping,make("A",["1","1","1","1"]),make("B",["1","1","1","1"]),4);ck(x.tasks.privacy.raw_agreement===1&&x.tasks.privacy.cohen_kappa===null);
  x=agreement(mapping,a,make("B",["U","0","1","1"]),4);ck(x.tasks.privacy.excluded_uncertain===1&&x.tasks.privacy.determinate===3);
  reject(()=>agreement(mapping,a,b));reject(()=>agreement(mapping,a,b.slice(1),4));reject(()=>agreement(mapping,a,b.map(v=>({...v,reviewer_code:"A"})),4));reject(()=>agreement(mapping,a,b.map(v=>({...v,rubric_version:"v2"})),4));reject(()=>agreement(mapping,a,b.map((v,i)=>i===0?{...v,privacy_label:""}:v),4));reject(()=>agreement(mapping,a,b.map((v,i)=>i===0?{...v,privacy_reason:""}:v),4));reject(()=>agreement(mapping,a,[b[0],b[0],b[2],b[3]],4));reject(()=>agreement(mapping.map((v,i)=>i===0?{...v,original_id:"other"}:v),a,b,4));
+ reject(()=>agreement(mapping.map((v,i)=>i===0?{...v,neutral_id:"short"}:v),a,b,4));
+ reject(()=>agreement(mapping.map((v,i)=>i===0?{...v,neutral_id:"invalid!neutral-id"}:v),a,b,4));
+ reject(()=>agreement(mapping.map(v=>v.original_id==="id0"?{...v,original_id:" "}:v),a,b,4));
+ reject(()=>agreement(mapping.map(v=>v.original_id==="id0"?{...v,original_id:neutralId("A",0)}:v),a,b,4));
  return n;
 }
 module.exports={parseCsv,agreement,selfTest};
