@@ -58,4 +58,16 @@ Public source and synthetic fixtures are available under the repository's MIT li
 - [Synthetic protection output](https://github.com/Govind-Singh999/AI-Governance-Lab/blob/1b6fde5bf19431eb0488ec27fa8b92f927bbcd11/examples/protection-results.json)
 - [MIT license](https://github.com/Govind-Singh999/AI-Governance-Lab/blob/1b6fde5bf19431eb0488ec27fa8b92f927bbcd11/LICENSE)
 
-External literature review remains a submission prerequisite. This draft is not ready for arXiv, JOSS or a final DOI deposit.
+## 7. Related work and scope of comparison (preliminary)
+
+Publisher records and abstracts were checked on December 13, 2026. This is a focused preliminary comparison, not a systematic literature review or full-text replication. No external dataset or code was imported.
+
+- Zhan, Q., Liang, Z., Ying, Z., and Kang, D. (2024). InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents. Findings of ACL 2024, 10471–10506. https://doi.org/10.18653/v1/2024.findings-acl.624. This work benchmarks tool-integrated LLM agents. The present harness instead flags text for human review without running an agent, so detection counts cannot be compared directly with attack success rates.
+- Chen, Y., Li, H., Sui, Y., He, Y., Liu, Y., Song, Y., and Hooi, B. (2025). Can Indirect Prompt Injection Attacks Be Detected and Removed? ACL 2025, 18189–18206. https://doi.org/10.18653/v1/2025.acl-long.890. The study examines both detection and subsequent removal. Our narrower redaction/triage workflow does not establish that removing flagged text prevents attacks.
+- Wen, T., Wang, C., Yang, X., Tang, H., Xie, Y., Lyu, L., Dou, Z., and Wu, F. (2025). Defending against Indirect Prompt Injection by Instruction Detection. Findings of EMNLP 2025, 19472–19487. https://doi.org/10.18653/v1/2025.findings-emnlp.1060. InstructDetector uses model-internal features, unlike our standard-library rule-based harness. It is relevant context, not a matched baseline or evidence of superiority for either method on our fixtures.
+
+### Prospective evaluation amendment (not executed)
+
+Freeze the detector revision and metric definitions before independent label review. Target 100 synthetic cases in four planned strata (privacy-only, injection-only, both, benign controls; 25 per stratum), keeping all twelve historical cases separate. Record source/provenance, fixture version, reviewer disagreement and resolved labels. Compare the existing rules with a no-flags baseline; add other detectors only if input, task, licensing and metric comparability are established. Report per-detector TP/FP/FN/TN, precision, recall, F1, denominators and false positives/negatives, with uncertainty estimates identified as conditional on the authored sample rather than population estimates. Do not tune on the evaluation set. A human-review requirement is a workflow invariant, not a measured safety guarantee.
+
+Full-text literature assessment, independent labels, fresh evaluation, author approval and venue-specific review remain submission prerequisites. This draft is not ready for arXiv, JOSS or a final DOI deposit.
