@@ -21,5 +21,7 @@ jobs:
           node --check research/tools/gap-autopublisher.cjs
           node --check research/tools/gap-sandbox-publish.cjs
           node research/tools/gap-sandbox-publish.cjs self-test
+          node --check research/tools/gap-crossref-verify.cjs
+          node research/tools/gap-crossref-verify.cjs self-test
           node research/tools/gap-autopublisher.cjs registry > /tmp/gap-registry.json
           node -e "const r=require('/tmp/gap-registry.json'); if(r.registry.length!==40 || r.roles.length!==15 || r.registry.some(x=>x.production_enabled!==false)) process.exit(1)"
