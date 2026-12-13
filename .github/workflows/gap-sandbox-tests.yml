@@ -33,6 +33,8 @@ jobs:
           node research/tools/gap-venue-fit.cjs self-test
           node --check research/tools/gap-review-agreement.cjs
           node research/tools/gap-review-agreement.cjs self-test
+          node --check research/tools/gap-evaluation-metrics.cjs
+          node research/tools/gap-evaluation-metrics.cjs self-test
           node --check research/tools/gap-crossref-verify.cjs
           node research/tools/gap-crossref-verify.cjs self-test
           node research/tools/gap-autopublisher.cjs registry > /tmp/gap-registry.json
