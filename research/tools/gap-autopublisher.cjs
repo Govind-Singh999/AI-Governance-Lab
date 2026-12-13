@@ -54,16 +54,16 @@ const registry=[
   {
     "name": "Hugging Face",
     "kind": "repository",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_authorized_repository_upload",
+    "source": "https://huggingface.co/docs/huggingface_hub/main/guides/upload",
     "fee_status": "requires_item_specific_check",
     "production_enabled": false
   },
   {
     "name": "GitHub",
     "kind": "repository",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_authorized_release_api",
+    "source": "https://docs.github.com/en/rest/releases",
     "fee_status": "requires_item_specific_check",
     "production_enabled": false
   },
@@ -262,8 +262,8 @@ const registry=[
   {
     "name": "Crossref",
     "kind": "identity_or_index",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_public_metadata_api",
+    "source": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
     "fee_status": "requires_item_specific_check",
     "production_enabled": false
   },
@@ -278,16 +278,16 @@ const registry=[
   {
     "name": "Semantic Scholar",
     "kind": "identity_or_index",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_read_only_graph_api",
+    "source": "https://api.semanticscholar.org/api-docs/",
     "fee_status": "requires_item_specific_check",
     "production_enabled": false
   },
   {
     "name": "OpenAlex",
     "kind": "identity_or_index",
-    "capability": "unverified",
-    "source": null,
+    "capability": "documented_free_quota_metadata_api",
+    "source": "https://help.openalex.org/api/",
     "fee_status": "requires_item_specific_check",
     "production_enabled": false
   },
