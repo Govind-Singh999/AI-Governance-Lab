@@ -25,6 +25,8 @@ jobs:
           node research/tools/gap-research-indexes.cjs self-test
           node --check research/tools/gap-dblp-search.cjs
           node research/tools/gap-dblp-search.cjs self-test
+          node --check research/tools/gap-platform-policy.cjs
+          node research/tools/gap-platform-policy.cjs self-test
           node --check research/tools/gap-crossref-verify.cjs
           node research/tools/gap-crossref-verify.cjs self-test
           node research/tools/gap-autopublisher.cjs registry > /tmp/gap-registry.json
