@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'research/tools/gap-*.cjs'
+      - 'research/tools/build-blinded-review-packets.cjs'
       - '.github/workflows/gap-sandbox-tests.yml'
   workflow_dispatch:
 permissions:
@@ -31,6 +32,8 @@ jobs:
           node research/tools/gap-venue-audit.cjs self-test
           node --check research/tools/gap-venue-fit.cjs
           node research/tools/gap-venue-fit.cjs self-test
+          node --check research/tools/build-blinded-review-packets.cjs
+          node research/tools/gap-review-packets-test.cjs
           node --check research/tools/gap-review-agreement.cjs
           node research/tools/gap-review-agreement.cjs self-test
           node --check research/tools/gap-evaluation-metrics.cjs
