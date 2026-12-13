@@ -5,7 +5,7 @@
 // Metadata match is not proof of authorship, peer review, or comprehensive indexing.
 async function lookup(provider,doi,request){
  if(!["openalex","semantic-scholar"].includes(provider))throw Error("Unsupported index");
- if(typeof doi!=="string"||doi.length>400||!/^10\.\d{4,9}\/[!-~]+$/.test(doi)||/[?#\\]/.test(doi))throw Error("Invalid DOI");
+ if(typeof doi!=="string"||doi.length>400||!/^10\.\d{4,9}\/[!-~]+$/.test(doi)||/[^\x21-\x7e]|[?#\\]/.test(doi))throw Error("Invalid DOI");
  const canonical=doi.toLowerCase();
  const url=provider==="openalex"?"https://api.openalex.org/works/"+encodeURIComponent("https://doi.org/"+canonical):"https://api.semanticscholar.org/graph/v1/paper/"+encodeURIComponent("DOI:"+canonical)+"?fields=paperId,title,externalIds,year";
  const response=await request(url,{method:"GET",redirect:"error",headers:{Accept:"application/json"},...(typeof AbortSignal!=="undefined"?{signal:AbortSignal.timeout(12000)}:{})});
@@ -16,7 +16,7 @@ async function lookup(provider,doi,request){
  const actual=provider==="openalex"?j.doi?.replace(/^https:\/\/doi\.org\//i,""):j.externalIds?.DOI;
  if(typeof actual!=="string"||actual.toLowerCase()!==canonical)throw Error("Returned DOI mismatch");
  const id=provider==="openalex"?j.id:j.paperId;
- if(typeof id!=="string"||!id)throw Error("Missing index record ID");
+ if(typeof id!=="string"||!id.trim()||id!==id.trim())throw Error("Missing or malformed index record ID");
  return {provider,doi:canonical,status:"metadata_match",record_id:id,title:typeof j.title==="string"?j.title:null,publication_year:provider==="openalex"?j.publication_year??null:j.year??null,peer_review_verified:false,author_identity_verified:false};
 }
 async function selfTest(){
@@ -29,6 +29,10 @@ async function selfTest(){
  }
  for(const [provider,d] of [["bad",doi],["openalex","https://example.org"],["openalex","10.1234/a?x"],["semantic-scholar","10.1234/a#b"]]){let m=mock(oa),failed=false;try{await lookup(provider,d,m.request)}catch{failed=true}ok(failed&&m.calls.length===0)}
  for(const [provider,data] of [["openalex",{...oa,doi:"https://doi.org/10.1234/wrong"}],["semantic-scholar",{...ss,paperId:null}]]){let failed=false;try{await lookup(provider,doi,mock(data).request)}catch{failed=true}ok(failed)}
+ for(const provider of ["openalex","semantic-scholar"]){
+ for(const d of [doi+"\n",doi+"\r"]){let m=mock(oa),failed=false;try{await lookup(provider,d,m.request)}catch{failed=true}ok(failed&&m.calls.length===0)}
+ for(const id of [" "," padded "]){const data=provider==="openalex"?{...oa,id}:{...ss,paperId:id};let failed=false;try{await lookup(provider,doi,mock(data).request)}catch{failed=true}ok(failed)}
+ }
  return n;
 }
 module.exports={lookup,selfTest};
